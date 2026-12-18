@@ -28,7 +28,7 @@ python --version
 *(Nếu báo lỗi, tải Python từ: https://python.org)*
 
 #### **Bước 2: Cài đặt tự động**
-1. **Bấm chuột phải** vào `install.bat`
+1. **Bấm chuột phải** vào `requirements.bat`
 2. **Chọn "Run as Administrator"**
 3. **Đợi cài đặt hoàn tất** (5-10 phút)
 
@@ -60,8 +60,8 @@ chmod +x install.sh
 
 #### **Bước 4: Chạy ứng dụng**
 ```bash
-chmod +x run.sh
-./run.sh
+chmod +x run.command
+./run.command
 ```
 
 ---
@@ -88,8 +88,8 @@ chmod +x install.sh
 
 #### **Bước 3: Chạy ứng dụng**
 ```bash
-chmod +x run.sh
-./run.sh
+chmod +x run.command
+./run.command
 ```
 
 ---
@@ -130,11 +130,11 @@ sudo yum install ffmpeg  # CentOS
 
 ### **❌ "Permission denied"**
 **Windows:**
-- Chạy `install.bat` **với quyền Administrator**
+- Chạy `requirements.bat` **với quyền Administrator**
 
 **macOS/Linux:**
 ```bash
-chmod +x install.sh run.sh
+chmod +x install.sh run.command
 sudo ./install.sh  # Nếu cần
 ```
 
@@ -205,7 +205,7 @@ input/
 ### **🔄 Reset khi gặp lỗi:**
 1. Đóng trình duyệt
 2. Tắt terminal/command prompt
-3. Chạy lại `run.bat` hoặc `./run.sh`
+3. Chạy lại `run.bat` hoặc `./run.command`
 
 ### **📞 Liên hệ hỗ trợ:**
 - **Email:** support@bluestars.com
@@ -218,7 +218,7 @@ input/
 ### **Windows:**
 ```cmd
 # Cài đặt (Run as Administrator)
-install.bat
+requirements.bat
 
 # Chạy
 run.bat
@@ -230,7 +230,7 @@ run.bat
 chmod +x install.sh && ./install.sh
 
 # Chạy
-chmod +x run.sh && ./run.sh
+chmod +x run.command && ./run.command
 ```
 
 ### **Manual (tất cả OS):**

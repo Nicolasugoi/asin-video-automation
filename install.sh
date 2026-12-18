@@ -173,7 +173,7 @@ print_status "info" "To run the application:"
 echo "  streamlit run webapp.py"
 echo
 print_status "info" "Or use the run script:"
-echo "  chmod +x run.sh"
-echo "  ./run.sh"
+echo "  chmod +x run.command"
+echo "  ./run.command"
 echo
 print_status "success" "Installation completed!"
