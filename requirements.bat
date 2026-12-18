@@ -1,6 +1,6 @@
 @echo off
 echo ================================================
-echo  BlueStars Video Tool - Installation Script
+echo  ASIN Video Automation - Installation Script
 echo ================================================
 echo.
 

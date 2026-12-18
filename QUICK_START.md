@@ -1,4 +1,4 @@
-# 🚀 Quick Start Guide - BlueStars Video Tool
+# 🚀 Quick Start Guide - ASIN Video Automation
 
 > **Hướng dẫn cài đặt và chạy nhanh trong 5 phút**
 
@@ -208,8 +208,7 @@ input/
 3. Chạy lại `run.bat` hoặc `./run.command`
 
 ### **📞 Liên hệ hỗ trợ:**
-- **Email:** support@bluestars.com
-- **Telegram:** @bluestars_support
+- **Email:** nguyen.ducviet.766@gmail.com
 
 ---
 

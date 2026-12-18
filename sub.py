@@ -6,10 +6,10 @@ def fmt_duration(seconds: float) -> str:
     """
     Convert a float number of seconds into SRT time format: HH:MM:SS,mmm
     """
-    hrs = int(seconds // 3600)
-    mins = int((seconds % 3600) // 60)
-    secs = int(seconds % 60)
-    ms = int((seconds - int(seconds)) * 1000)
+    total_ms = max(0, round(seconds * 1000))
+    hrs, rem_ms = divmod(total_ms, 3_600_000)
+    mins, rem_ms = divmod(rem_ms, 60_000)
+    secs, ms = divmod(rem_ms, 1000)
     return f"{hrs:02d}:{mins:02d}:{secs:02d},{ms:03d}"
 
 

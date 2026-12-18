@@ -476,7 +476,7 @@ ORIGINAL_AUDIO1_NAME = "Audio1.mp3"
 
 # Main App
 st.title("Media Automation Pipeline")
-st.text_input("🔑 Enter your Gemini API Key", key="gemini_api_key", placeholder="e.g., AIzaSyDBEI...")
+st.text_input("🔑 Enter your Gemini API Key", key="gemini_api_key", placeholder="e.g., AIzaSy...")
 
 # Configuration
 st.header("📁 Setup Source and Destination Folders")
@@ -1686,7 +1686,7 @@ def update_steps_from_preset():
             st.session_state[f"cb_{step_key}"] = (step_key in steps_to_run)
 
 def set_preset_to_custom():
-    st.session_state["pipeline_preset"] = "Custom"
+    st.session_state["pipeline_preset"] = "Tuỳ chỉnh"
 
 # 4. Giao diện người dùng
 st.radio(

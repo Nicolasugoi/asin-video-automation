@@ -1,4 +1,4 @@
-# BlueStars Video Automation Pipeline - Python Dependencies
+# ASIN Video Automation - Python Dependencies
 # System dependency required: FFmpeg (with ffprobe) on PATH
 # Note: Unused Google Drive dependencies were omitted following the removal of drive.py.
 

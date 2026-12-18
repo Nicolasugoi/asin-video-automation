@@ -1,10 +1,10 @@
-# BlueStars — Amazon Product-to-Video Automation Pipeline
+# ASIN Video Automation — Human-in-the-loop product video assembly pipeline
 
-> **Internal Streamlit application connecting Amazon ASIN product records, local media assets, Gemini script/subtitle generation, Google Cloud Text-to-Speech narration, and FFmpeg video rendering.**
+> **Streamlit pipeline connecting Amazon ASIN product records, local media assets, Gemini script/subtitle generation, Google Cloud Text-to-Speech narration, and FFmpeg video rendering.**
 
-- **Role:** Project Management Intern, BlueStars (May–August 2025) — sole developer designing and building the application end to end
+- **Role:** Project Management Intern (May–August 2025) — sole developer designing and building the internal application end to end
 - **Stack:** Python, Streamlit, pandas, openpyxl, Selenium / Requests + BeautifulSoup, Google Gemini (`google-generativeai`), Google Cloud Text-to-Speech, FFmpeg / `ffprobe`, OpenCV, Pillow, `soundfile`
-- **Entrypoint:** [`webapp.py`](webapp.py) · **Quick Start (VI):** [`QUICK_START.md`](QUICK_START.md)
+- **Entrypoint:** [`webapp.py`](webapp.py) · **Quick Start (VI):** [`QUICK_START.md`](QUICK_START.md) · **License:** [`LICENSE`](LICENSE)
 
 ---
 
@@ -66,10 +66,10 @@ Rather than running as an unmonitored black box, [`webapp.py`](webapp.py) enforc
 
 ## 4. Results & Verification of the `60 → 15 min` Claim
 
-- **Operational observation:** In the author's day-to-day workflow at BlueStars, using the integrated tool reduced processing time from roughly **60 minutes to 15 minutes** (an approximate 75% reduction).
+- **Operational observation:** In the author's day-to-day internship workflow, using the integrated tool reduced processing time from roughly **60 minutes to 15 minutes** (an approximate 75% reduction).
 - **Evidence audit & unit flag:** **The exact unit for `60 → 15 min` (single video vs. multi-ASIN batch) cannot be verified from the codebase or work archive.**
   - No benchmark script, timing log, or breakdown of hands-on prep time vs. API/FFmpeg compute time was recorded.
-  - `QUICK_START.md` documents an estimated render time of `~2 minutes` for 1 video, while internal BlueStars archive folders contain batches of 9–18 rendered videos (`[17 garden] final`, `black_final`).
+  - `QUICK_START.md` documents an estimated render time of `~2 minutes` for 1 video, while internal work archive folders contain batches of 9–18 rendered videos (`[17 garden] final`, `black_final`).
   - Accordingly, `60 → 15 min` is reported strictly as an unbenchmarked operational estimate rather than a controlled performance measurement.
 
 ---
@@ -107,7 +107,7 @@ input/
 | `Media2` – `Media4` | `./input/B0DRVK9B6D/B0DRVK9B6D.MOV`, `..._2.MOV`, `..._3.MOV` |
 | `Audio1` | `./assets/audio1.mp3` |
 | `Duration` | `59.13` (seconds) |
-| `ProductTitle` | `BlueStars GY20661 Air Filter Oil Filter Tune Up Kit - Compatible with John D L11...` |
+| `ProductTitle` | `GY20661 Air Filter Oil Filter Tune Up Kit - Compatible with John D L11...` |
 | `WordCount` / `WordsPerSecond` | `158` target words (`155` WPM setting) |
 | `Subtitle` | `GY20661 Air Filter Oil Filter Tune Up Kit` |
 | `Script` | `"Is your lawn mower struggling to perform its best? Don't let a clogged air filter..."` |
@@ -173,7 +173,7 @@ Actual USD cost per video was not logged and depends on retry frequency, free-ti
 ---
 ---
 
-# 🎬 BlueStars Video Tool (Hướng dẫn sử dụng — Tiếng Việt)
+# 🎬 ASIN Video Automation (Hướng dẫn sử dụng — Tiếng Việt)
 
 > **Công cụ tự động tạo video marketing sản phẩm từ ASIN Amazon**
 
@@ -397,6 +397,6 @@ B10XXXXXXXXX
 
 **🌟 Cross-Platform Support - Chạy được trên Windows, macOS và Linux**
 
-**🌟 Được phát triển bởi Nguyen Duc Viet (BlueStars Internship)**
+**🌟 Được phát triển bởi Nguyen Duc Viet**
 
 </div>

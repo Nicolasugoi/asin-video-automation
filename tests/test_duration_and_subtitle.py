@@ -79,17 +79,21 @@ class TestSubtitleFormatting(unittest.TestCase):
         self.assertEqual(sub.fmt_duration(65.25), "00:01:05,250")
         self.assertEqual(sub.fmt_duration(3661.75), "01:01:01,750")
 
+    def test_fmt_duration_rounding_and_carry_over(self):
+        self.assertEqual(sub.fmt_duration(43.9), "00:00:43,900")
+        self.assertEqual(sub.fmt_duration(59.9999), "00:01:00,000")
+
     def test_write_srt_normalizes_crlf_and_adds_trailing_blank_line(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             srt_path = os.path.join(tmpdir, "sample.srt")
-            sub.write_srt("Line one\r\nLine two", srt_path, 43.5)
+            sub.write_srt("Line one\r\nLine two", srt_path, 43.9)
 
             with open(srt_path, "r", encoding="utf-8") as f:
                 content = f.read()
 
             self.assertEqual(
                 content,
-                "1\n00:00:00,000 --> 00:00:43,500\nLine one\nLine two\n\n",
+                "1\n00:00:00,000 --> 00:00:43,900\nLine one\nLine two\n\n",
             )
 
 

@@ -1,8 +1,8 @@
 #!/bin/bash
-# BlueStars Video Tool - Installation Script for macOS/Linux
+# ASIN Video Automation - Installation Script for macOS/Linux
 
 echo "================================================"
-echo "  BlueStars Video Tool - Installation Script"
+echo "  ASIN Video Automation - Installation Script"
 echo "  Platform: $(uname -s)"
 echo "================================================"
 echo

@@ -1,7 +1,7 @@
 #!/bin/bash
-# BlueStars Video Tool - Run Script for macOS/Linux
+# ASIN Video Automation - Run Script for macOS/Linux
 
-echo "🎬 BlueStars Video Tool"
+echo "🎬 ASIN Video Automation"
 echo "Starting application..."
 
 # Check if Python 3 is installed
