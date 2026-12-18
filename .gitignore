@@ -1,0 +1,44 @@
+# Credentials & secrets
+token.pickle
+text-to-speech.json
+*credentials*.json
+client_secret*.json
+*.pickle
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+
+# Media files (input/output assets)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mp3
+*.wav
+
+# Executables & browser drivers
+*.exe
+msedgedriver*
+
+# Spreadsheet outputs & session workbooks
+*.xlsx
+*.xls
+
+# Runtime & generated directories
+voice/
+output/
+
+# Python / environment / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
