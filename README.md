@@ -45,7 +45,7 @@ The original user documentation listed several specs that differ from the actual
 - **Duration Rules (`video.py`):**
   - `calculate_body_duration()` sets clip 0 to `5.0s` when `cut_media2=True` (via a 9-second center trim sped up by `9/5` in FFmpeg when duration ≥ 9s), caps clip 1 at `38.9s` (and speeds up clip 1 to `31.9s` in `filter_complex` if duration > `31.9s`), and sums remaining clips.
   - `Audio2` (voice-over) is trimmed to `min(max(body_dur - 0.1, 0.0), 44.8)` seconds before mixing.
-  - `bluestars_outtro_path` (when provided) is capped at 3 seconds (`-t 3`) and concatenated after the main body.
+  - `outro_path` (when provided) is capped at 3 seconds (`-t 3`) and concatenated after the main body.
 - **Word-Count Target Naming:** The Excel column is named `WordsPerSecond`, but `prompt.py` and `script_gemini.py` treat its default (`155`–`160`) as **words per minute** (`round(duration / 60 * wps)`).
 - **Concurrency Behavior:** `prompt.py` uses `ThreadPoolExecutor(max_workers=5)` (requests) or `2` (Selenium); `script_gemini.py` uses `min(50, max(5, cpu_count * 10))` threads; `tts.py` uses `min(4, len(tasks))` threads; `video.py` creates a `ProcessPoolExecutor(max_workers=2)` but calls `.result()` inside the row loop, so rendering runs sequentially per ASIN.
 
@@ -74,14 +74,21 @@ Rather than running as an unmonitored black box, [`webapp.py`](webapp.py) enforc
 
 ---
 
-## 5. Screenshots (Placeholders)
+## 5. UI Screenshots
 
-> Add sanitized screenshots (no API keys or internal product links) under `docs/screenshots/` when available.
+Captured from the Streamlit application (`webapp.py`) using sanitized sample ASIN records and `sample_logo.png`:
 
-- `[Screenshot Placeholder 1: Sidebar Config, Credentials Upload & Activity Logs]`
-- `[Screenshot Placeholder 2: Drag-and-Drop Media Ordering & Duration Summary]`
-- `[Screenshot Placeholder 3: Product Data, Prompt & Script Review Data Editor]`
-- `[Screenshot Placeholder 4: 1920×1080 Logo/Subtitle Canvas Preview & Pipeline Presets]`
+### Config, Folder Setup & Activity Logs
+![Config, Folder Setup and Activity Logs](docs/screenshots/01_config_sidebar.png)
+
+### Drag-and-Drop Media Ordering & Duration Calculation
+![Drag-and-Drop Media Ordering and Duration Calculation](docs/screenshots/02_media_order_duration.png)
+
+### Product Information, Prompt Generation & Subtitle Editor
+![Product Information, Prompt Generation and Subtitle Editor](docs/screenshots/03_review_editor.png)
+
+### 1920×1080 Logo & Subtitle Preview + Audio Mixing
+![1920x1080 Logo and Subtitle Preview with Audio Mixing](docs/screenshots/04_preview_and_presets.png)
 
 ---
 
@@ -103,7 +110,7 @@ input/
 | Column | Sample Value |
 |---|---|
 | `ASIN` | `B0DRVK9B6D` |
-| `Media1` | `./canamax_logo.png` |
+| `Media1` | `./sample_logo.png` |
 | `Media2` – `Media4` | `./input/B0DRVK9B6D/B0DRVK9B6D.MOV`, `..._2.MOV`, `..._3.MOV` |
 | `Audio1` | `./assets/audio1.mp3` |
 | `Duration` | `59.13` (seconds) |
@@ -271,7 +278,7 @@ Sau khi ứng dụng mở, cuộn xuống **"🚀 9. Run Complete Pipeline"**:
 1. Upload file Excel chứa danh sách ASIN (hoặc để app tự quét từ thư mục input)
 2. Chọn thư mục input chứa media theo mã ASIN
 3. Upload logo (PNG/JPG)
-4. Upload outro video (MP4) nếu dùng brand BlueStars
+4. Upload outro video (MP4) nếu dùng preset Right-Logo + Outro
 ```
 
 #### **Bước 2: API Settings**
@@ -300,9 +307,9 @@ B10XXXXXXXXX
 
 ## 🎨 Tùy chỉnh Video
 
-### **Brand Themes**
-- **Canamax**: Logo góc trái, audio nền mặc định 8%
-- **BlueStars**: Logo góc phải, audio nền mặc định 13%, hỗ trợ outro 3s
+### **Layout & Brand Presets**
+- **Left-Logo**: Logo góc trái, audio nền mặc định 8%
+- **Right-Logo + Outro**: Logo góc phải, audio nền mặc định 10% (13% trong preset Full), hỗ trợ outro 3s
 
 ### **Video Settings**
 - **Độ phân giải**: 1920x1080 (16:9 - Full HD, 29.97 fps)

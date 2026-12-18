@@ -152,8 +152,8 @@ def create_video(
     logo_scale_percent: int = 15,
     logo_x: int = 50,
     logo_y: int = 50,
-    brand: str = "Canamax",
-    bluestars_outtro_path: str = None,
+    brand: str = "Left-Logo",
+    outro_path: str = None,
     codecs: str = "libx264",
     cut_media2: bool = True,
     audio1_volume: float = 0.1,
@@ -204,8 +204,8 @@ def create_video(
             inputs += ["-i", p]
             idx_map["media"].append(cur)
             cur += 1
-        if bluestars_outtro_path and os.path.exists(bluestars_outtro_path):
-            inputs += ["-t", "3", "-i", bluestars_outtro_path]
+        if outro_path and os.path.exists(outro_path):
+            inputs += ["-t", "3", "-i", outro_path]
             idx_map["outtro"] = cur
             cur += 1
         if logo_path and os.path.exists(logo_path):
@@ -298,7 +298,7 @@ def create_video(
             logo_idx = idx_map["logo"]
             logo_w = int(VIDEO_W * logo_scale_percent / 100)
             fc.append(f"[{logo_idx}:v]scale={logo_w}:-1[logo_s]")
-            x = f"W-w-{logo_x}" if brand == "BlueStars" else str(logo_x)
+            x = f"W-w-{logo_x}" if brand == "Right-Logo + Outro" else str(logo_x)
             fc.append(f"{last}[logo_s]overlay={x}:{logo_y}[vlogo]")
             last = "[vlogo]"
         if "outtro" in idx_map:
@@ -379,8 +379,8 @@ def create_video_wrapper(params):
 
 def main_web(
     excel_file="all.xlsx", output_root=".", logo_scale_percent: int = 15,
-    logo_x: int = 50, logo_y: int = 50, brand: str = "BlueStars",
-    bluestars_outtro_path: str = None, codecs: str = "libx264", cut_media2: bool = True,
+    logo_x: int = 50, logo_y: int = 50, brand: str = "Right-Logo + Outro",
+    outro_path: str = None, codecs: str = "libx264", cut_media2: bool = True,
     audio1_volume: float = 0.1, audio2_volume: float = 1.0, subtitle_align: str = "center",
     subtitle_y: int = 100, subtitle_fontsize: int = 85, subtitle_fontcolor: str = "#000000",
     subtitle_borderw: int = 2, subtitle_bordercolor: str = "#FFFFFF",
@@ -411,7 +411,7 @@ def main_web(
                 "logo_path": str(row.get("Media1", "")) or None,
                 "asin_folder": output_root, "logo_scale_percent": logo_scale_percent,
                 "logo_x": logo_x, "logo_y": logo_y, "brand": brand,
-                "bluestars_outtro_path": bluestars_outtro_path, "codecs": codecs,
+                "outro_path": outro_path, "codecs": codecs,
                 "cut_media2": cut_media2, "audio1_volume": audio1_volume,
                 "audio2_volume": audio2_volume, "sub_text": str(row.get("Subtitle", "")) or None,
                 "subtitle_align": subtitle_align, "subtitle_y": subtitle_y,

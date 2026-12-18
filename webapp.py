@@ -498,15 +498,15 @@ output_folder = st.text_input(
 )
 
 st.header("📂 1. Load Initial Settings")
-brand = st.radio("Which brand are you making videos for?", ("BlueStars", "Canamax"), key="brand_selection")
+brand = st.radio("Layout & Brand Preset", ("Right-Logo + Outro", "Left-Logo"), key="brand_selection")
 upload_method = st.radio(
     "You need to provide initial setup files:",
     ("Load from settings folder","Upload individual files"),
     key="upload_method_radio"
 )
 
-ORIGINAL_LOGO_NAME = brand + "_logo.png"
-bluestars_outtro_path = "bluestars_outtro.mp4"
+ORIGINAL_LOGO_NAME = "sample_logo.png"
+outro_path = "outro.mp4"
 
 # Method 1
 if upload_method == "Load from settings folder":
@@ -516,7 +516,7 @@ if upload_method == "Load from settings folder":
     - `{ORIGINAL_EXCEL_NAME}`: file Excel chứa dữ liệu làm việc (nếu muốn làm việc đang dở)
     - `{ORIGINAL_LOGO_NAME}`: logo brand
     - `{ORIGINAL_AUDIO1_NAME}`: nhạc nền
-    """ + (f"""- `{bluestars_outtro_path}`: outtro video""" if brand == "BlueStars" else ""))
+    """ + (f"""- `{outro_path}`: outro video""" if brand == "Right-Logo + Outro" else ""))
 
     settings_folder_path = st.text_input("Folder path:", key="settings_folder_path_input")
 
@@ -551,10 +551,13 @@ if upload_method == "Load from settings folder":
 
             # Logo - sử dụng trực tiếp từ settings folder
             logo_path = None
-            for ext in ['png', 'jpg', 'jpeg']:
-                potential_logo = os.path.join(settings_folder_path, f"{brand.lower()}_logo.{ext}")
-                if os.path.exists(potential_logo):
-                    logo_path = potential_logo
+            for base_logo_name in ("sample_logo", "logo"):
+                for ext in ['png', 'jpg', 'jpeg']:
+                    potential_logo = os.path.join(settings_folder_path, f"{base_logo_name}.{ext}")
+                    if os.path.exists(potential_logo):
+                        logo_path = potential_logo
+                        break
+                if logo_path:
                     break
             
             if logo_path:
@@ -562,7 +565,7 @@ if upload_method == "Load from settings folder":
                 loaded_successfully.append(f"Logo found: {os.path.basename(logo_path)}")
             else:
                 st.session_state["logo_filename_session_actual"] = None
-                load_infos.append(f"Logo file '{brand.lower()}_logo.*' not found, will be skipped.")
+                load_infos.append("Logo file 'sample_logo.*' or 'logo.*' not found, will be skipped.")
 
             # Audio1 - sử dụng trực tiếp từ settings folder  
             audio1_path = None
@@ -579,21 +582,21 @@ if upload_method == "Load from settings folder":
                 st.session_state["actual_audio1_filename"] = None
                 load_infos.append(f"Audio1 file 'audio1.*' not found, will be skipped.")
 
-            # BlueStars outro - sử dụng trực tiếp từ settings folder
-            if brand == "BlueStars":
-                outtro_path = None
+            # Outro - sử dụng trực tiếp từ settings folder
+            if brand == "Right-Logo + Outro":
+                loaded_outro_path = None
                 for ext in ['mp4', 'mov', 'avi']:
-                    potential_outtro = os.path.join(settings_folder_path, f"bluestars_outtro.{ext}")
-                    if os.path.exists(potential_outtro):
-                        outtro_path = potential_outtro
+                    potential_outro = os.path.join(settings_folder_path, f"outro.{ext}")
+                    if os.path.exists(potential_outro):
+                        loaded_outro_path = potential_outro
                         break
                 
-                if outtro_path:
-                    st.session_state["bluestars_outtro_filename_session"] = outtro_path
-                    loaded_successfully.append(f"BlueStars Outro found: {os.path.basename(outtro_path)}")
+                if loaded_outro_path:
+                    st.session_state["outro_filename_session"] = loaded_outro_path
+                    loaded_successfully.append(f"Outro found: {os.path.basename(loaded_outro_path)}")
                 else:
-                    st.session_state["bluestars_outtro_filename_session"] = None
-                    load_infos.append(f"BlueStars Outro 'bluestars_outtro.*' not found, will be skipped.")
+                    st.session_state["outro_filename_session"] = None
+                    load_infos.append("Outro 'outro.*' not found, will be skipped.")
 
             if loaded_successfully:
                 st.success("Setup files have been loaded for the session:")
@@ -635,9 +638,9 @@ elif upload_method == "Upload individual files":
         key="audio1_single_upload"
     )
     
-    if brand == "BlueStars":
+    if brand == "Right-Logo + Outro":
         outtro_file_upload = st.file_uploader(
-            "5. Upload outro video (bluestars_outtro.mp4)", 
+            "5. Upload outro video (outro.mp4)", 
             type=["mp4", "mov", "avi"], 
             key="outtro_single_upload"
         )
@@ -705,15 +708,15 @@ elif upload_method == "Upload individual files":
             st.session_state["actual_audio1_filename"] = None
             loaded_successfully_upload.append("No Audio1 uploaded, will skip background music.")
 
-        # BlueStars outro - xử lý upload nếu có
-        if brand == "BlueStars" and 'outtro_file_upload' in locals() and outtro_file_upload:
+        # Outro - xử lý upload nếu có
+        if brand == "Right-Logo + Outro" and 'outtro_file_upload' in locals() and outtro_file_upload:
             temp_outtro_path = f"temp_outtro_{session_id}.{outtro_file_upload.name.split('.')[-1]}"
             ok, msg = save_uploaded_file(outtro_file_upload, temp_outtro_path)
             if ok:
-                st.session_state["bluestars_outtro_filename_session"] = temp_outtro_path
-                loaded_successfully_upload.append(f"BlueStars Outro uploaded: {outtro_file_upload.name}")
+                st.session_state["outro_filename_session"] = temp_outtro_path
+                loaded_successfully_upload.append(f"Outro uploaded: {outtro_file_upload.name}")
             else:
-                st.session_state["bluestars_outtro_filename_session"] = None
+                st.session_state["outro_filename_session"] = None
                 load_errors_upload.append(msg)
 
         if loaded_successfully_upload:
@@ -729,7 +732,7 @@ elif upload_method == "Upload individual files":
 current_audio1_for_excel = st.session_state.get('actual_audio1_filename')
 if os.path.exists(excel_filename):
     ensure_audio1_column(excel_filename, os.path.abspath(current_audio1_for_excel) if current_audio1_for_excel else "")
-bluestars_outtro_path = st.session_state.get("bluestars_outtro_filename_session", "")
+outro_path = st.session_state.get("outro_filename_session", "")
 
 # Pipeline Steps
 st.markdown("---")
@@ -1437,7 +1440,7 @@ logo_scale_percent = st.slider("Logo size (%). Default 15%", min_value=5, max_va
 VIDEO_W, VIDEO_H = 1920, 1080
 max_margin = 1920 - int(1920 * (logo_scale_percent / 100))
 
-if brand == "BlueStars":
+if brand == "Right-Logo + Outro":
     logo_x = st.slider("Distance from right edge (px)", 0, max_margin, 50, step=5, key="logo_x")
 else:
     logo_x = st.slider("Distance from left edge (px)", 0, max_margin, 50, step=5, key="logo_x")
@@ -1467,7 +1470,7 @@ if logo_path and os.path.exists(logo_path):
     h = int(logo.height * w / logo.width)
     logo = logo.resize((w, h), Image.Resampling.LANCZOS)
     
-    px = VIDEO_W - w - logo_x if brand == "BlueStars" else logo_x
+    px = VIDEO_W - w - logo_x if brand == "Right-Logo + Outro" else logo_x
     py = logo_y
     
     if logo.mode == "RGBA":
@@ -1494,7 +1497,7 @@ else:
 
 # Volume adjustment
 st.subheader("Adjust volume")
-audio1_vol_percent = st.slider("Audio1 (Background music) volume (%)", min_value=0, max_value=100, value=10 if brand == "BlueStars" else 8)
+audio1_vol_percent = st.slider("Audio1 (Background music) volume (%)", min_value=0, max_value=100, value=10 if brand == "Right-Logo + Outro" else 8)
 audio2_vol_percent = st.slider("Audio2 (Main voice) volume (%)", min_value=0, max_value=100, value=100)
 
 # Codec selection
@@ -1534,7 +1537,7 @@ if st.button("Render video", key="btn_video"):
             logo_x=logo_x,
             logo_y=logo_y,
             brand=brand,
-            bluestars_outtro_path=bluestars_outtro_path,
+            outro_path=outro_path,
             codecs=selected_codec,
             audio1_volume=audio1_vol_percent / 100,
             audio2_volume=audio2_vol_percent / 100,
@@ -1646,13 +1649,13 @@ PIPELINE_STEPS = {
         "func": lambda: video.main_web(
             excel_file=excel_filename,
             output_root=output_folder,
-            brand=st.session_state.get('brand_selection', 'Canamax'),
-            bluestars_outtro_path=st.session_state.get('bluestars_outtro_filename_session', ''),
+            brand=st.session_state.get('brand_selection', 'Left-Logo'),
+            outro_path=st.session_state.get('outro_filename_session', ''),
             logo_scale_percent=st.session_state.get('logo_scale_slider', 15),
             logo_x=st.session_state.get('logo_x', 50),
             logo_y=st.session_state.get('logo_y', 50),
             audio1_volume=st.session_state.get('audio1_vol_percent', 
-                13 if st.session_state.get('brand_selection', 'Canamax') == 'BlueStars' else 8
+                13 if st.session_state.get('brand_selection', 'Left-Logo') == 'Right-Logo + Outro' else 8
             ) / 100,
             audio2_volume=st.session_state.get('audio2_vol_percent', 100) / 100,
             cut_media2=st.session_state.get('cut_media2', True),
