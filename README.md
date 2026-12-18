@@ -131,8 +131,6 @@ Prompts are currently **hardcoded inline** rather than stored in versioned templ
 - **Ad script prompt (`prompt.py`):** 5-part structure (*Hook → Solution → Benefits → Urgency → Call-to-action*) enforcing an exact `word_count` target (`round(duration / 60 * wpm)`), combined with `ProductTitle` and up to the top 5 `Bullets` (>10 chars).
 - **Subtitle extraction prompt (`sub.py`):** Single-shot example prompt stripping compatibility lists and filler from Amazon titles into `<part number> <product name>`.
 
-For future iterations, externalizing these prompts into versioned YAML/JSON files and logging the prompt version per Excel row would allow A/B evaluation across script quality and TTS pacing.
-
 ---
 
 ## 8. Derivable API Usage & Cost per Video
